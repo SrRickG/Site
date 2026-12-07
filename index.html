@@ -1,680 +1,432 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
 <title>SemParar Materiais de Apoio</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg:#0b0b0d;
+  --bg-2:#121214;
+  --bg-3:#1a1a1e;
+  --line:#26262c;
+  --line-2:#34343c;
+  --text:#f5f5f6;
+  --muted:#a7a7b0;
+  --muted-2:#7c7c86;
+  --red:#e50914;
+  --red-dark:#b80710;
+  --red-soft:rgba(229,9,20,.14);
+  --radius:18px;
+  --header-h:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,[role="button"]{min-height:44px}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:#fff}
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-    scroll-behavior:smooth;
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s ease, visibility .7s}
+#intro.saiu{opacity:0;visibility:hidden;pointer-events:none}
+#intro .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+#intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 40%,rgba(11,11,13,.92) 100%)}
+.intro-box{position:relative;z-index:2;text-align:center;padding:24px;max-width:720px;animation:subir 1s cubic-bezier(.2,.7,.2,1) both}
+.intro-box .marca{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(52px,11vw,96px);letter-spacing:-.03em;line-height:.95;text-shadow:0 12px 40px rgba(0,0,0,.6)}
+.intro-box .marca em{font-style:normal;color:var(--red)}
+.intro-box p{margin:16px 0 36px;font-size:clamp(18px,3.4vw,27px);color:#e6e6ea;font-weight:600;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.btn-iniciar{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:16px 42px;font-family:"Archivo",sans-serif;font-size:19px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 16px 44px rgba(229,9,20,.45);transition:transform .25s, background .25s}
+.btn-iniciar:hover{background:#ff1a25;transform:translateY(-2px) scale(1.02)}
+.btn-iniciar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-iniciar svg{width:18px;height:18px;fill:currentColor}
+@keyframes subir{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,48px);background:rgba(11,11,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
+.logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(19px,2.6vw,25px);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;line-height:1.05}
+.logo b{color:var(--red);font-weight:900}
+.logo span{display:block;font-family:"Manrope",sans-serif;font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:6px;align-items:center}
+nav a{text-decoration:none;font-weight:700;font-size:15.5px;color:#d9d9de;padding:11px 14px;border-radius:999px;transition:.2s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn-menu{display:none;background:rgba(255,255,255,.08);border:1px solid var(--line-2);color:#fff;border-radius:10px;padding:10px 14px;font:700 15px "Manrope",sans-serif;cursor:pointer;align-items:center;gap:8px;min-height:44px}
+.btn-menu svg{width:20px;height:20px;stroke:currentColor}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;padding:calc(var(--header-h) + 32px) clamp(16px,4vw,48px) 56px;overflow:hidden;isolation:isolate}
+.hero .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.62) 46%,rgba(8,8,10,.12) 78%),linear-gradient(0deg,var(--bg) 0%,transparent 34%),linear-gradient(180deg,rgba(8,8,10,.45) 0%,transparent 26%)}
+.hero-conteudo{max-width:680px}
+.hero-conteudo h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(44px,8.5vw,84px);line-height:.98;letter-spacing:-.03em;margin-bottom:20px}
+.hero-conteudo h1 span{color:var(--red)}
+.hero-conteudo>p{font-size:clamp(17px,2.6vw,23px);color:#e2e2e7;line-height:1.55;max-width:560px;margin-bottom:30px;font-weight:500}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:14px 26px;font:800 16.5px "Manrope",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.22s;min-height:52px}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 32px rgba(229,9,20,.35)}
+.btn-red:hover{background:#ff1a25;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-numeros{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.hero-numeros div{font-size:14px;color:#cfcfd6}
+.hero-numeros strong{display:block;font-family:"Archivo",sans-serif;font-size:24px;color:#fff;line-height:1.1}
+
+/* ---------- SEÇÕES ---------- */
+main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section.bloco{padding:52px 0 8px;scroll-margin-top:calc(var(--header-h) + 16px)}
+.cabecalho{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.cabecalho h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(26px,4.4vw,36px);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.cabecalho h2 .icone{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--red-soft);border:1px solid rgba(229,9,20,.35);border-radius:12px}
+.cabecalho h2 .icone svg{width:21px;height:21px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cabecalho .sub{color:var(--muted);font-size:15px;margin-top:6px;max-width:560px}
+.busca{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:12px;padding:0 14px;min-height:48px;min-width:min(320px,100%)}
+.busca svg{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.busca input{background:none;border:0;outline:none;color:var(--text);font:600 15.5px "Manrope",sans-serif;width:100%;min-height:46px}
+.busca input::placeholder{color:var(--muted-2)}
+.sem-resultado{display:none;border:1px dashed var(--line-2);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);font-weight:600}
+.sem-resultado.mostra{display:block}
+
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg-3),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px;min-height:196px;text-decoration:none;overflow:hidden;transition:transform .25s, border-color .25s, box-shadow .25s}
+a.card:hover{transform:translateY(-4px);border-color:rgba(229,9,20,.65);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+a.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.card .topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:15px;color:var(--red);background:var(--red-soft);border:1px solid rgba(229,9,20,.3);width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
+.card .seta{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:.25s}
+.card .seta svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+a.card:hover .seta{background:var(--red);border-color:var(--red)}
+.card h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:21.5px;letter-spacing:-.01em;margin-bottom:8px;line-height:1.2}
+.card p{color:var(--muted);font-size:15px;line-height:1.55;flex:1}
+.etiqueta{display:inline-flex;align-items:center;gap:7px;margin-top:18px;align-self:flex-start;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.etiqueta::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.etiqueta.neutra{background:#2a2a31;color:#d7d7dd;border:1px solid var(--line-2)}
+.etiqueta.neutra::before{background:var(--muted)}
+
+/* Card bloqueado */
+.card.bloqueado{background:var(--bg-2)}
+.card.bloqueado .miolo{filter:blur(3.5px);opacity:.55;pointer-events:none;user-select:none;display:flex;flex-direction:column;flex:1}
+.card.bloqueado::after{content:"";position:absolute;inset:0;background:rgba(8,8,10,.38)}
+.cadeado{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+.cadeado .bolha{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.cadeado .bolha svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cadeado strong{font-family:"Archivo",sans-serif;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+.cadeado span{font-size:13.5px;color:#cfcfd6}
+.card.lenda{grid-column:1/-1;min-height:0}
+.card.lenda .miolo{max-width:760px}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding:30px clamp(16px,4vw,48px) 40px;text-align:center;color:var(--muted-2);font-size:14px}
+footer strong{color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-body{
-    background:#111;
-    color:white;
-}
-
-header{
-    position:fixed;
-    width:100%;
-    padding:20px 50px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:rgba(0,0,0,0.7);
-    z-index:9999;
-}
-
-.logo{
-    color:red;
-    font-size:32px;
-    font-weight:bold;
-}
-
-nav{
-    display:flex;
-    gap:25px;
-    position:relative;
-    z-index:10000;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    font-size:18px;
-}
-
-.hero{
-    height:100vh;
-    background:url('Fundo site.png') center/cover no-repeat;
-    display:flex;
-    align-items:center;
-    padding:60px;
-    position:relative;
-}
+/* ---------- MOBILE ---------- */
 @media(max-width:900px){
-
-    .hero{
-        background:url('Fundo-Mobile.png') center center/cover no-repeat;
-        padding:20px;
-    }
-
+  .grade{grid-template-columns:1fr 1fr}
 }
-.overlay{
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,0.65);
+@media(max-width:640px){
+  .grade{grid-template-columns:1fr}
+  .btn-menu{display:inline-flex}
+  nav{display:none;position:absolute;top:calc(var(--header-h) - 6px);left:12px;right:12px;background:#17171b;border:1px solid var(--line-2);border-radius:16px;padding:10px;flex-direction:column;align-items:stretch;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+  nav.ativo{display:flex}
+  nav a{padding:13px 16px;font-size:16.5px}
+  .hero{min-height:88svh;padding-bottom:44px}
+  .busca{width:100%}
+  .cabecalho{align-items:flex-start;flex-direction:column}
 }
-
-.content{
-    position:relative;
-    z-index:2;
-    max-width:650px;
-}
-
-.content h1{
-    font-size:85px;
-    margin-bottom:20px;
-    line-height:1;
-}
-
-.content span{
-    color:red;
-}
-
-.content p{
-    font-size:24px;
-    margin-bottom:30px;
-    line-height:1.5;
-    color:#ddd;
-}
-
-.buttons{
-    display:flex;
-    gap:15px;
-}
-
-button{
-    border:none;
-    padding:15px 30px;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:18px;
-    font-weight:bold;
-    transition:0.3s;
-}
-
-.play{
-    background:red;
-    color:white;
-}
-
-.play:hover{
-    background:#cc0000;
-}
-
-.info{
-    background:rgba(255,255,255,0.2);
-    color:white;
-}
-
-.info:hover{
-    background:rgba(255,255,255,0.35);
-}
-
-.movies{
-    padding:50px;
-}
-
-#apoios,
-#destaques,
-#sistemas{
-    scroll-margin-top:220px;
-}
-
-.movies h2{
-    margin-bottom:25px;
-    font-size:35px;
-}
-
-.movie-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-}
-
-.movie{
-    background:#1b1b1b;
-    border-radius:15px;
-    overflow:hidden;
-    transition:0.3s;
-    border:1px solid #2c2c2c;
-    height:100%;
-    display:flex;
-}
-.hall-fama{
-    margin-top:25px;
-    grid-column:1 / -1;
-}
-.em-breve{
-    position:relative;
-    overflow:hidden;
-}
-
-.em-breve .movie-content{
-    filter:blur(3px);
-    opacity:0.6;
-}
-
-.em-breve::after{
-    content:"🔒Em Breve";
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.75);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:28px;
-    font-weight:bold;
-    color:white;
-    z-index:2;
-pointer-events:none;
-}
-.movie:hover{
-    transform:scale(1.03);
-    border-color:red;
-}
-
-.movie-content{
-    padding:30px;
-}
-
-.movie-content h3{
-    font-size:28px;
-    margin-bottom:10px;
-    color:white;
-}
-
-.movie-content p{
-    color:#bbb;
-    line-height:1.5;
-}
-
-.badge{
-    display:inline-block;
-    margin-top:15px;
-    background:red;
-    color:white;
-    padding:8px 15px;
-    border-radius:20px;
-    font-size:14px;
-    font-weight:bold;
-}
-.menu-mobile{
-    display:none;
-    font-size:30px;
-    color:white;
-    cursor:pointer;
-}
-/* ===== TELA DE ENTRADA ===== */
-
-#intro{
-    position:fixed;
-    inset:0;
-    z-index:99999;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
-    transition:opacity .8s ease;
-}
-
-#intro img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center center;
-    filter:brightness(.55);
-    transform:scale(1.03);
-}
-
-#intro::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,.45);
-}
-
-.intro-content{
-    position:relative;
-    z-index:2;
-    text-align:center;
-    color:white;
-    animation:fadeUp 1.2s ease;
-}
-
-.intro-content h1{
-    font-size:90px;
-    font-weight:900;
-    letter-spacing:2px;
-    margin-bottom:10px;
-    text-shadow:0 10px 30px rgba(0,0,0,.7);
-}
-
-.intro-content p{
-    font-size:28px;
-    margin-bottom:45px;
-    color:#ddd;
-    text-shadow:0 5px 20px rgba(0,0,0,.7);
-}
-
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(40px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.intro-btn{
-    background:#E50914;
-    color:#fff;
-    border:none;
-    padding:20px 70px;
-    border-radius:8px;
-    font-size:24px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.35s;
-    box-shadow:0 15px 40px rgba(229,9,20,.45);
-}
-
-.intro-btn:hover{
-    transform:scale(1.08);
-    background:#ff1f2d;
-}
-@media(max-width:900px){
-
-    .menu-mobile{
-        display:block;
-    }
-
-    nav{
-        display:none;
-        position:absolute;
-        top:80px;
-        left:0;
-        width:100%;
-        background:transparent;
-        padding:20px;
-        flex-direction:column;
-        gap:15px;
-        text-align:center;
-    }
-
-    nav.ativo{
-        display:flex;
-    }
-
-}
-footer{
-    margin-top:50px;
-    padding:30px;
-    text-align:center;
-    color:#999;
-    border-top:1px solid #333;
-}
-
-@media(max-width:900px){
-
-    header{
-        padding:15px;
-    }
-
-    nav a{
-        font-size:16px;
-    }
-
-    .movie-grid{
-        grid-template-columns:1fr;
-    }
-
-    .content h1{
-        font-size:55px;
-    }
-
-}
-
 </style>
 </head>
-<script>
-
-function toggleMenu(){
-    document.querySelector("nav").classList.toggle("ativo");
-}
-
-function entrarSite(){
-
-    document.getElementById("intro").style.opacity = "0";
-
-    setTimeout(function(){
-        document.getElementById("intro").style.display = "none";
-    }, 800);
-
-}
-
-</script>
 <body>
 
-<div id="intro">
-
-    <img src="Garagem.png" alt="SemParar">
-
-    <div class="intro-content">
-
-        <h1>SemParar</h1>
-
-        <p>Portal de Materiais de Apoio</p>
-
-        <button class="intro-btn" onclick="entrarSite()">
-            ▶ INICIAR
-        </button>
-
-    </div>
-
+<!-- ===== TELA DE ENTRADA ===== -->
+<div id="intro" role="dialog" aria-label="Tela de entrada do portal">
+  <img class="fundo" src="Garagem.png" alt="" aria-hidden="true">
+  <div class="intro-box">
+    <div class="marca">Sem<em>Parar</em></div>
+    <p>Portal de Materiais de Apoio</p>
+    <button class="btn-iniciar" id="btnEntrar" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5-13-7.5z"/></svg>
+      INICIAR
+    </button>
+  </div>
 </div>
 
+<!-- ===== TOPO ===== -->
 <header>
-
-      <div style="display:flex; align-items:center; gap:15px;">
-
-    <div class="logo">
-        SemParar Materiais de Apoio
-    </div>
-
-    <div class="menu-mobile" onclick="toggleMenu()">
-    ☰Menu
-</div>
-
-</div>
-
-<nav id="menu">
-    <a href="#" onclick="toggleMenu()">Início</a>
-    <a href="#apoios" onclick="toggleMenu()">Materiais</a>
-    <a href="#destaques" onclick="toggleMenu()">Reconhecimentos</a>
-    <a href="#sistemas" onclick="toggleMenu()">Sistemas</a>
-</nav>
-
+  <a class="logo" href="#inicio" aria-label="SemParar Materiais de Apoio — início">
+    <b>Sem</b>Parar
+    <span>Materiais de Apoio</span>
+  </a>
+  <button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    Menu
+  </button>
+  <nav id="menu" aria-label="Navegação principal">
+    <a href="#inicio">Início</a>
+    <a href="#apoios">Materiais</a>
+    <a href="#destaques">Reconhecimentos</a>
+    <a href="#sistemas">Sistemas</a>
+  </nav>
 </header>
 
-<section class="hero">
-
-    <div class="overlay"></div>
-
-    <div class="content">
-
-        <h1>
-            Portal de <br>
-            <span>Treinamentos</span>
-        </h1>
-
-        <p>
-            Plataforma corporativa para acesso a treinamentos,
-            materiais de apoio e destaques.
-        </p>
-
-        <div class="buttons">
-
-            <button class="play"
-            onclick="document.getElementById('apoios').scrollIntoView({behavior:'smooth'})">
-                ▶ Material
-            </button>
-
-            <button class="info"
-            onclick="window.location.href='https://semparar.beedoo.io/feed'">
-                Mais Informações
-            </button>
-
-        </div>
-
+<!-- ===== CAPA ===== -->
+<section class="hero" id="inicio">
+  <img class="fundo" src="Fundo site.png" alt="Praça de pedágio ao entardecer, com carros passando pelas cabines automáticas" fetchpriority="high">
+  <div class="hero-conteudo">
+    <h1>Portal de<br><span>Treinamentos</span></h1>
+    <p>Plataforma corporativa para acesso a treinamentos, materiais de apoio e destaques.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-red" href="#apoios">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15l13-7.5-13-7.5z"/></svg>
+        Material
+      </a>
+      <a class="btn btn-ghost" href="https://semparar.beedoo.io/feed" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        Mais Informações
+      </a>
     </div>
-
+    <div class="hero-numeros" aria-label="Resumo do portal">
+      <div><strong>5</strong>materiais disponíveis</div>
+      <div><strong>3</strong>reconhecimentos</div>
+      <div><strong>2</strong>treinamentos de sistemas</div>
+    </div>
+  </div>
 </section>
 
-<section class="movies" id="apoios">
+<main>
 
-    <h2>📚 Apoios Recentes</h2>
-
-    <div class="movie-grid">
-
-    <a href="Transferencia SPMAIS.pdf" target="_blank" style="text-decoration:none;">
-        <div class="movie">
-            <div class="movie-content">
-                <h3>SemParar Mais</h3>
-                <p>
-                    Conheça o passo a passo para o atendimento
-                    de um cliente Sem Parar Mais.
-                </p>
-                <div class="badge">
-                    Disponível
-                </div>
-            </div>
-        </div>
-    </a>
-        <a href="Checklist de Qualidade.pdf"
-   target="_blank"
-   style="text-decoration:none; display:block; color:inherit;">
-
-    <div class="movie">
-        <div class="movie-content">
-
-            <h3>Checklist de Qualidade</h3>
-
-            <p>
-                Aprenda os processos corretos e padrões
-                de qualidade no atendimento.
-            </p>
-
-            <div class="badge">
-                Disponível
-            </div>
-
-        </div>
+  <!-- ===== APOIOS ===== -->
+  <section class="bloco" id="apoios">
+    <div class="cabecalho">
+      <div>
+        <h2>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          Apoios Recentes
+        </h2>
+        <p class="sub">Materiais de apoio para o atendimento — clique em um card para abrir o PDF.</p>
+      </div>
+      <label class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="buscaApoios" placeholder="Buscar material…" aria-label="Buscar material de apoio">
+      </label>
     </div>
 
-</a>
-</a>
-    </a>
+    <div class="grade" id="gradeApoios">
+      <a class="card revela" href="Transferencia SPMAIS.pdf" target="_blank" rel="noopener" data-busca="semparar mais transferencia spmais">
+        <div class="topo"><span class="num">01</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        <h3>SemParar Mais</h3>
+        <p>Conheça o passo a passo para o atendimento de um cliente Sem Parar Mais.</p>
+        <span class="etiqueta">Disponível</span>
+      </a>
 
-    <a href="Downsell.pdf" target="_blank" style="text-decoration:none;">
-        <div class="movie">
-            <div class="movie-content">
-                <h3>Downsell</h3>
-                <p>
-                    Material de apoio com estratégias de downsell
-                    para retenção e conversão de clientes.
-                </p>
-                <div class="badge">
-                    Disponível
-                </div>
-            </div>
-        </div>
-    </a>
+      <a class="card revela" href="Checklist de Qualidade.pdf" target="_blank" rel="noopener" data-busca="checklist de qualidade">
+        <div class="topo"><span class="num">02</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        <h3>Checklist de Qualidade</h3>
+        <p>Aprenda os processos corretos e padrões de qualidade no atendimento.</p>
+        <span class="etiqueta">Disponível</span>
+      </a>
 
-    <a href="Ação de Princing.pdf" target="_blank" style="text-decoration:none;">
-        <div class="movie">
-            <div class="movie-content">
-                <h3>Ação de Princing</h3>
-                <p>
-                    Confira os procedimentos e orientações sobre
-                    ações de princing e campanhas vigentes.
-                </p>
-                <div class="badge">
-                    Disponível
-                </div>
-            </div>
-        </div>
-    </a>
+      <a class="card revela" href="Downsell.pdf" target="_blank" rel="noopener" data-busca="downsell">
+        <div class="topo"><span class="num">03</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        <h3>Downsell</h3>
+        <p>Material de apoio com estratégias de downsell para retenção e conversão de clientes.</p>
+        <span class="etiqueta">Disponível</span>
+      </a>
 
-     <a href="Cancelamento.pdf" target="_blank" style="text-decoration:none;">
-        <div class="movie">
-            <div class="movie-content">
-                <h3>Cancelamento</h3>
-                <p>
-                   Aprenda o fluxo correto para cancelamentos,
-                   retenção de clientes e registro adequado do atendimento.
-                </p>
-                <div class="badge">
-                    Disponível
-                </div>
-            </div>
+      <a class="card revela" href="Ação de Princing.pdf" target="_blank" rel="noopener" data-busca="ação de princing pricing">
+        <div class="topo"><span class="num">04</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        <h3>Ação de Princing</h3>
+        <p>Confira os procedimentos e orientações sobre ações de princing e campanhas vigentes.</p>
+        <span class="etiqueta">Disponível</span>
+      </a>
+
+      <a class="card revela" href="Cancelamento.pdf" target="_blank" rel="noopener" data-busca="cancelamento">
+        <div class="topo"><span class="num">05</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        <h3>Cancelamento</h3>
+        <p>Aprenda o fluxo correto para cancelamentos, retenção de clientes e registro adequado do atendimento.</p>
+        <span class="etiqueta">Disponível</span>
+      </a>
+
+      <div class="card bloqueado revela" aria-label="Conteúdo em breve">
+        <div class="miolo">
+          <div class="topo"><span class="num">06</span></div>
+          <h3>Em Breve</h3>
+          <p>Novos treinamentos e conteúdos exclusivos serão adicionados em breve.</p>
+          <span class="etiqueta neutra">Em Breve</span>
         </div>
-    </a>
-    <div class="movie em-breve">
-        <div class="movie-content">
-            <h3>Em Breve</h3>
-            <p>
-                Novos treinamentos e conteúdos exclusivos
-                serão adicionados em breve.
-            </p>
-            <div class="badge">
-                Em Breve
-            </div>
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
         </div>
+      </div>
+    </div>
+    <p class="sem-resultado" id="semResultado">Nenhum material encontrado para essa busca.</p>
+  </section>
+
+  <!-- ===== DESTAQUES ===== -->
+  <section class="bloco" id="destaques">
+    <div class="cabecalho">
+      <div>
+        <h2>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span>
+          Destaques
+        </h2>
+        <p class="sub">Reconhecimentos da operação — quem se destacou no atendimento e nos resultados.</p>
+      </div>
     </div>
 
-</div>
-
-</section>
-
-<section class="movies" id="destaques">
-
-    <h2>🥇 Destaques</h2>
-
-    <div class="movie-grid">
-
-        <div class="movie em-breve">
-            <div class="movie-content">
-                <h3>Destaque da Semana</h3>
-                <p>
-                        Confira o colaborador destaque desta semana.
-                </p>
-                <div class="badge">
-                    Destaque
-                </div>
-            </div>
+    <div class="grade">
+      <div class="card bloqueado revela" aria-label="Destaque da Semana, em breve">
+        <div class="miolo">
+          <h3>Destaque da Semana</h3>
+          <p>Confira o colaborador destaque desta semana.</p>
+          <span class="etiqueta neutra">Destaque</span>
         </div>
-    <div class="movie em-breve">
-    <div class="movie-content">
-
-        <h3> Equipe Destaque</h3>
-
-        <p>
-            Confira a equipe que se destacou pelos
-            resultados, qualidade e desempenho no período.
-        </p>
-
-        <div class="badge">
-            Equipe
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
         </div>
+      </div>
 
+      <div class="card bloqueado revela" aria-label="Equipe Destaque, em breve">
+        <div class="miolo">
+          <h3>Equipe Destaque</h3>
+          <p>Confira a equipe que se destacou pelos resultados, qualidade e desempenho no período.</p>
+          <span class="etiqueta neutra">Equipe</span>
+        </div>
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
+        </div>
+      </div>
+
+      <div class="card bloqueado revela" aria-label="Destaques Anteriores, em breve">
+        <div class="miolo">
+          <h3>Destaques Anteriores</h3>
+          <p>Confira os colaboradores destaques anteriores.</p>
+          <span class="etiqueta neutra">Histórico</span>
+        </div>
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
+        </div>
+      </div>
+
+      <div class="card bloqueado lenda revela" aria-label="Lendas da Operação, em breve">
+        <div class="miolo">
+          <h3>⭐ Lendas da Operação</h3>
+          <p>Reconhecimento aos colaboradores e equipes que marcaram a história da operação através de resultados, qualidade e dedicação.</p>
+          <span class="etiqueta neutra">🗓️ Mensal</span>
+        </div>
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
+        </div>
+      </div>
     </div>
-</div>
-        <div class="movie em-breve">
-    <div class="movie-content">
-        <h3>Destaques Anteriores</h3>
+  </section>
 
-        <p>
-            Confira os colaboradores destaques anteriores.
-        </p>
-
-        <div class="badge">
-            Histórico
-        </div>
-    </div>
-</div>
-</div>
-<div class="movie hall-fama em-breve">
-    <div class="movie-content">
-
-        <h3>⭐ Lendas da Operação</h3>
-
-        <p>
-            Reconhecimento aos colaboradores e equipes
-            que marcaram a história da operação através
-            de resultados, qualidade e dedicação.
-        </p>
-
-        <div class="badge">
-            🗓️ Mensal
-        </div>
-
-    </div>
-</div>
-</section>
-
-<section class="movies" id="sistemas">
-
-    <h2>🖥️ Treinamentos de Sistemas</h2>
-
-    <div class="movie-grid">
-
-        <div class="movie em-breve">
-            <div class="movie-content">
-
-                <h3>Beedoo</h3>
-
-                <p>
-                    Aprenda a utilizar a plataforma Beedoo
-                    para treinamentos, conteúdos e avaliações.
-                </p>
-
-                <div class="badge">
-                    Em Breve
-                </div>
-
-            </div>
-        </div>
-
-        <div class="movie em-breve">
-            <div class="movie-content">
-
-                <h3>Em Breve</h3>
-
-                <p>
-                    Novos treinamentos e conteúdos exclusivos
-                serão adicionados em breve.
-                </p>
-
-                <div class="badge">
-                    Em Breve
-                </div>
-
-            </div>
-        </div>
-
+  <!-- ===== SISTEMAS ===== -->
+  <section class="bloco" id="sistemas">
+    <div class="cabecalho">
+      <div>
+        <h2>
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          Treinamentos de Sistemas
+        </h2>
+        <p class="sub">Aprenda a usar as plataformas do dia a dia da operação.</p>
+      </div>
     </div>
 
-</section>
+    <div class="grade">
+      <div class="card bloqueado revela" aria-label="Treinamento Beedoo, em breve">
+        <div class="miolo">
+          <h3>Beedoo</h3>
+          <p>Aprenda a utilizar a plataforma Beedoo para treinamentos, conteúdos e avaliações.</p>
+          <span class="etiqueta neutra">Em Breve</span>
+        </div>
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
+        </div>
+      </div>
+
+      <div class="card bloqueado revela" aria-label="Conteúdo em breve">
+        <div class="miolo">
+          <h3>Em Breve</h3>
+          <p>Novos treinamentos e conteúdos exclusivos serão adicionados em breve.</p>
+          <span class="etiqueta neutra">Em Breve</span>
+        </div>
+        <div class="cadeado" aria-hidden="true">
+          <span class="bolha"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <strong>Em Breve</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <footer>
-
-    © 2026 SemParar Materiais de Apoio - Plataforma Corporativa
-
+  © 2026 <strong>SemParar Materiais de Apoio</strong> — Plataforma Corporativa
 </footer>
+
+<script>
+(function(){
+  var intro = document.getElementById('intro');
+  var btnEntrar = document.getElementById('btnEntrar');
+  document.body.style.overflow = 'hidden';
+  function entrar(){
+    intro.classList.add('saiu');
+    document.body.style.overflow = '';
+    setTimeout(function(){ intro.style.display = 'none'; }, 750);
+  }
+  btnEntrar.addEventListener('click', entrar);
+  intro.addEventListener('keydown', function(e){ if(e.key === 'Escape') entrar(); });
+
+  var btnMenu = document.getElementById('btnMenu');
+  var menu = document.getElementById('menu');
+  function fecharMenu(){
+    menu.classList.remove('ativo');
+    btnMenu.setAttribute('aria-expanded','false');
+  }
+  btnMenu.addEventListener('click', function(){
+    var aberto = menu.classList.toggle('ativo');
+    btnMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fecharMenu); });
+  document.addEventListener('click', function(e){
+    if(menu.classList.contains('ativo') && !menu.contains(e.target) && !btnMenu.contains(e.target)) fecharMenu();
+  });
+
+  // Busca nos materiais de apoio
+  var busca = document.getElementById('buscaApoios');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#gradeApoios .card'));
+  var vazio = document.getElementById('semResultado');
+  function normalizar(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  busca.addEventListener('input', function(){
+    var termo = normalizar(busca.value.trim());
+    var visiveis = 0;
+    cards.forEach(function(card){
+      var alvo = normalizar((card.getAttribute('data-busca')||'') + ' ' + card.textContent);
+      var mostra = !termo || alvo.indexOf(termo) !== -1;
+      card.style.display = mostra ? '' : 'none';
+      if(mostra) visiveis++;
+    });
+    vazio.classList.toggle('mostra', visiveis === 0);
+  });
+
+})();
+</script>
 </body>
 </html>
